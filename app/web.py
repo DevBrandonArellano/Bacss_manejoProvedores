@@ -52,18 +52,9 @@ def _fechahora(valor) -> str:
     return valor.strftime("%d/%m/%Y %H:%M")
 
 
-def _enmascarar(valor) -> str:
-    """Muestra solo los últimos 4 caracteres de una cuenta."""
-    if not valor:
-        return ""
-    texto = str(valor)
-    return "••••" + texto[-4:] if len(texto) > 4 else texto
-
-
 plantillas.env.filters["dinero"] = _dinero
 plantillas.env.filters["fecha"] = _fecha
 plantillas.env.filters["fechahora"] = _fechahora
-plantillas.env.filters["enmascarar"] = _enmascarar
 plantillas.env.globals["ROLES"] = modelos.ROLES
 plantillas.env.globals["ESTADOS_APROBACION"] = modelos.ESTADOS_APROBACION
 plantillas.env.globals["ESTADOS_FACTURA"] = modelos.ESTADOS_FACTURA

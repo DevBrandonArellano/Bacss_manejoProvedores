@@ -20,7 +20,7 @@
     <thead>
       <tr>
         {{ cab("nombre", "Nombre") }}{{ cab("identificacion", "Identificación") }}{{ cab("banco", "Banco") }}<th>Cuenta</th>{% for e in empresas_cols %}<th title="Crédito {{ e.nombre }}">Créd. {{ e.nombre[:3] }}</th>{% endfor %}
-        <th>Registrado en banco</th>{{ cab("aprobacion", "Revisión") }}
+        <th title="Registrado en el banco">Reg. banco</th>{{ cab("aprobacion", "Revisión") }}
       </tr>
     </thead>
     <tbody>
@@ -32,7 +32,7 @@
         </td>
         <td class="mono">{% if p.tipo_id %}{{ p.tipo_id.nombre }} {% endif %}{{ p.numero_id or "—" }}</td>
         <td>{{ p.banco.nombre if p.banco else "—" }}</td>
-        <td class="mono">{% if p.tipo_cuenta %}{{ p.tipo_cuenta.codigo }} {% endif %}{{ (p.numero_cuenta|enmascarar) or "—" }}</td>
+        <td class="mono cuenta">{% if p.tipo_cuenta %}{{ p.tipo_cuenta.codigo }} {% endif %}{{ p.numero_cuenta or "—" }}</td>
         {% for e in empresas_cols %}<td>{{ p.credito_texto_de(e.id) }}</td>{% endfor %}
         <td>{{ "Sí" if p.registrado_banco else "No" }}</td>
         <td><span class="insignia insignia-{{ p.estado_aprobacion }}">{{ p.estado_texto }}</span></td>

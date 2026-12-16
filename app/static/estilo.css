@@ -87,6 +87,7 @@ tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: #f8fafc; }
 td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 td.mono, .mono { font-family: Consolas, "Courier New", monospace; }
+td.cuenta { white-space: nowrap; }
 td.vacio { text-align: center; color: var(--suave); padding: 1.5rem; }
 tr.inactivo td { color: var(--suave); }
 
